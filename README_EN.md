@@ -4,7 +4,7 @@
 
 A Codex skill that turns project execution logic into an editable browser workflow, asks AI to review the workflow for gaps, and then executes the confirmed process in goal mode.
 
-![Workflow Goal Mode overview](docs/images/workflow-loop.svg)
+![Workflow Goal Mode overview](docs/images/workflow-loop-en.svg)
 
 ## Short Introduction
 
@@ -32,7 +32,7 @@ For complex tasks, the hardest part is often not the execution itself. The real 
 
 ## Editor Preview
 
-![Workflow editor preview](docs/images/editor-preview.svg)
+![Workflow editor preview](docs/images/editor-preview-en.svg)
 
 ## Installation
 

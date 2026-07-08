@@ -4,7 +4,7 @@
 
 一个 Codex skill，用浏览器工作流把项目执行逻辑先画清楚，再让 AI 审查漏洞，最后按确认后的流程进入目标模式执行。
 
-![Workflow Goal Mode overview](docs/images/workflow-loop.svg)
+![Workflow Goal Mode 工作流循环](docs/images/workflow-loop-zh.svg)
 
 ## 简短介绍
 
@@ -32,7 +32,7 @@
 
 ## 编辑器预览
 
-![Workflow editor preview](docs/images/editor-preview.svg)
+![工作流编辑器预览](docs/images/editor-preview-zh.svg)
 
 ## 安装
 

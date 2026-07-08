@@ -1,0 +1,113 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">工作流编辑器预览</title>
+  <desc id="desc">浏览器工作流编辑器的示意预览，包含侧栏、可拖拽节点和分支箭头。</desc>
+  <rect width="1200" height="720" fill="#F4F1EA"/>
+  <rect x="42" y="40" width="1116" height="640" rx="12" fill="#FFFDF8" stroke="#D7D0C1"/>
+  <rect x="42" y="40" width="248" height="640" rx="12" fill="#FAF7EF"/>
+  <path d="M290 40V680" stroke="#D7D0C1"/>
+  <rect x="910" y="40" width="248" height="640" rx="12" fill="#FAF7EF"/>
+  <path d="M910 40V680" stroke="#D7D0C1"/>
+
+  <text x="72" y="92" fill="#1D2A25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="26" font-weight="700">工作流编辑器</text>
+  <rect x="72" y="124" width="188" height="38" rx="6" fill="#FFFFFF" stroke="#D7D0C1"/>
+  <text x="88" y="148" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="14">项目工作流</text>
+  <rect x="72" y="188" width="188" height="42" rx="6" fill="#1F7A6D"/>
+  <text x="166" y="215" text-anchor="middle" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="15" font-weight="700">新增节点</text>
+  <rect x="72" y="244" width="88" height="38" rx="6" fill="#FFFDF8" stroke="#D7D0C1"/>
+  <text x="116" y="268" text-anchor="middle" fill="#1D2A25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="14">连接</text>
+  <rect x="172" y="244" width="88" height="38" rx="6" fill="#FFFDF8" stroke="#D7D0C1"/>
+  <text x="216" y="268" text-anchor="middle" fill="#1D2A25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="14">取消</text>
+
+  <g opacity=".52" stroke="#D7D0C1">
+    <path d="M330 80H870"/>
+    <path d="M330 120H870"/>
+    <path d="M330 160H870"/>
+    <path d="M330 200H870"/>
+    <path d="M330 240H870"/>
+    <path d="M330 280H870"/>
+    <path d="M330 320H870"/>
+    <path d="M330 360H870"/>
+    <path d="M330 400H870"/>
+    <path d="M330 440H870"/>
+    <path d="M330 480H870"/>
+    <path d="M330 520H870"/>
+    <path d="M330 560H870"/>
+    <path d="M330 600H870"/>
+    <path d="M330 640H870"/>
+    <path d="M330 80V640"/>
+    <path d="M370 80V640"/>
+    <path d="M410 80V640"/>
+    <path d="M450 80V640"/>
+    <path d="M490 80V640"/>
+    <path d="M530 80V640"/>
+    <path d="M570 80V640"/>
+    <path d="M610 80V640"/>
+    <path d="M650 80V640"/>
+    <path d="M690 80V640"/>
+    <path d="M730 80V640"/>
+    <path d="M770 80V640"/>
+    <path d="M810 80V640"/>
+    <path d="M850 80V640"/>
+  </g>
+
+  <path d="M500 181C565 181 585 181 650 181" stroke="#1F7A6D" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M500 392C610 392 612 272 650 272" stroke="#C4512E" stroke-width="3" stroke-dasharray="7 8" marker-end="url(#arrow-red)"/>
+  <path d="M790 181C820 181 820 392 650 392" stroke="#1F7A6D" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="350" y="124" width="150" height="114" rx="8" fill="#E8F3EF" stroke="#B8D5CD"/>
+    <text x="370" y="157" fill="#1D2A25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="16" font-weight="700">明确目标</text>
+    <rect x="370" y="174" width="42" height="20" rx="10" fill="#FFFFFF" fill-opacity=".72"/>
+    <text x="391" y="188" text-anchor="middle" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="11">开始</text>
+    <text x="370" y="216" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="12">目标与输入</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="650" y="124" width="150" height="114" rx="8" fill="#FFF1C7" stroke="#E2CA77"/>
+    <text x="670" y="157" fill="#1D2A25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="16" font-weight="700">需要决策?</text>
+    <rect x="670" y="174" width="58" height="20" rx="10" fill="#FFFFFF" fill-opacity=".72"/>
+    <text x="699" y="188" text-anchor="middle" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="11">判断</text>
+    <text x="670" y="216" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="12">选择安全分支</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="350" y="334" width="150" height="114" rx="8" fill="#E5E9F5" stroke="#BBC4DB"/>
+    <text x="370" y="367" fill="#1D2A25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="16" font-weight="700">询问用户</text>
+    <rect x="370" y="384" width="52" height="20" rx="10" fill="#FFFFFF" fill-opacity=".72"/>
+    <text x="396" y="398" text-anchor="middle" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="11">人工</text>
+    <text x="370" y="426" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="12">等待输入</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="650" y="334" width="150" height="114" rx="8" fill="#DFF0D8" stroke="#B8D3AE"/>
+    <text x="670" y="367" fill="#1D2A25" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="16" font-weight="700">执行</text>
+    <rect x="670" y="384" width="40" height="20" rx="10" fill="#FFFFFF" fill-opacity=".72"/>
+    <text x="690" y="398" text-anchor="middle" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="11">任务</text>
+    <text x="670" y="426" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="12">验证输出</text>
+  </g>
+
+  <text x="940" y="92" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="13" font-weight="700">选中节点</text>
+  <rect x="940" y="124" width="188" height="36" rx="6" fill="#FFFFFF" stroke="#D7D0C1"/>
+  <rect x="940" y="180" width="188" height="36" rx="6" fill="#FFFFFF" stroke="#D7D0C1"/>
+  <rect x="940" y="236" width="188" height="92" rx="6" fill="#FFFFFF" stroke="#D7D0C1"/>
+  <text x="956" y="147" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="13">名称</text>
+  <text x="956" y="203" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="13">类型</text>
+  <text x="956" y="259" fill="#65716B" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Avenir Next, Segoe UI, sans-serif" font-size="13">验收标准</text>
+  <rect x="940" y="374" width="188" height="190" rx="6" fill="#FFFFFF" stroke="#D7D0C1"/>
+  <text x="956" y="402" fill="#65716B" font-family="Menlo, Consolas, monospace" font-size="12">{</text>
+  <text x="972" y="426" fill="#65716B" font-family="Menlo, Consolas, monospace" font-size="12">"nodes": [...],</text>
+  <text x="972" y="450" fill="#65716B" font-family="Menlo, Consolas, monospace" font-size="12">"edges": [...]</text>
+  <text x="956" y="474" fill="#65716B" font-family="Menlo, Consolas, monospace" font-size="12">}</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1F7A6D"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#C4512E"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1D2A25" flood-opacity=".13"/>
+    </filter>
+  </defs>
+</svg>
