@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "title": "Ship a small feature safely",
+  "entryNodeId": "node-1",
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Clarify feature outcome",
+      "type": "start",
+      "description": "Define the user-facing outcome, constraints, and files likely involved.",
+      "inputs": [],
+      "outputs": ["Feature objective"],
+      "acceptance": ["The objective names the expected behavior"],
+      "owner": "user+ai",
+      "x": 80,
+      "y": 90
+    },
+    {
+      "id": "node-2",
+      "name": "Inspect current code",
+      "type": "task",
+      "description": "Read the relevant files and existing tests before changing code.",
+      "inputs": ["Feature objective"],
+      "outputs": ["Implementation context"],
+      "acceptance": ["Relevant files and patterns are identified"],
+      "owner": "ai",
+      "x": 390,
+      "y": 90
+    },
+    {
+      "id": "node-3",
+      "name": "Need user decision?",
+      "type": "decision",
+      "description": "Decide whether the implementation has a product or safety tradeoff that needs user confirmation.",
+      "inputs": ["Implementation context"],
+      "outputs": ["Chosen execution branch"],
+      "acceptance": ["Branch choice is justified by evidence"],
+      "owner": "ai",
+      "x": 700,
+      "y": 90
+    },
+    {
+      "id": "node-4",
+      "name": "Ask user to choose",
+      "type": "manual",
+      "description": "Pause and ask the user for the specific missing decision.",
+      "inputs": ["Open product or safety tradeoff"],
+      "outputs": ["User decision"],
+      "acceptance": ["The user gives a concrete choice"],
+      "owner": "user",
+      "x": 700,
+      "y": 280
+    },
+    {
+      "id": "node-5",
+      "name": "Implement and verify",
+      "type": "task",
+      "description": "Make the code change, run focused checks, and fix issues found by verification.",
+      "inputs": ["Implementation context", "User decision if needed"],
+      "outputs": ["Verified change"],
+      "acceptance": ["Relevant checks pass or failures are explained"],
+      "owner": "ai",
+      "x": 1010,
+      "y": 90
+    },
+    {
+      "id": "node-6",
+      "name": "Summarize outcome",
+      "type": "done",
+      "description": "Explain what changed, what was verified, and any remaining risks.",
+      "inputs": ["Verified change"],
+      "outputs": ["Final user update"],
+      "acceptance": ["The user can understand the result and next action"],
+      "owner": "ai",
+      "x": 1010,
+      "y": 280
+    }
+  ],
+  "edges": [
+    { "from": "node-1", "to": "node-2", "label": "objective clear" },
+    { "from": "node-2", "to": "node-3", "label": "context ready" },
+    { "from": "node-3", "to": "node-4", "label": "decision needed" },
+    { "from": "node-4", "to": "node-5", "label": "user chose" },
+    { "from": "node-3", "to": "node-5", "label": "safe to proceed" },
+    { "from": "node-5", "to": "node-6", "label": "verified" }
+  ]
+}

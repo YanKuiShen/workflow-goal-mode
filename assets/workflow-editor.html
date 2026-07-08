@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow Editor</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --panel: #fffdf8;
+      --ink: #1d2a25;
+      --muted: #65716b;
+      --line: #d7d0c1;
+      --accent: #1f7a6d;
+      --accent-2: #c4512e;
+      --task: #e8f3ef;
+      --decision: #fff1c7;
+      --review: #eadfd2;
+      --manual: #e5e9f5;
+      --done: #dff0d8;
+      --shadow: 0 12px 32px rgba(29, 42, 37, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(31, 122, 109, .10), transparent 32%),
+        linear-gradient(315deg, rgba(196, 81, 46, .12), transparent 36%),
+        var(--bg);
+      font-family: ui-sans-serif, "Avenir Next", "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    button.danger {
+      color: #7b1e17;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 270px minmax(460px, 1fr) 320px;
+      min-height: 100vh;
+    }
+
+    aside,
+    main {
+      min-width: 0;
+    }
+
+    .left,
+    .right {
+      background: rgba(255, 253, 248, .86);
+      border-color: var(--line);
+      backdrop-filter: blur(12px);
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .left {
+      border-right: 1px solid var(--line);
+    }
+
+    .right {
+      border-left: 1px solid var(--line);
+    }
+
+    h1 {
+      font-size: 21px;
+      line-height: 1.15;
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fffefa;
+      color: var(--ink);
+      padding: 9px 10px;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 8px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .row > * {
+      flex: 1;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      overflow: auto;
+      height: 100vh;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1280px;
+      height: 820px;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    svg.edges {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 820px;
+      pointer-events: none;
+    }
+
+    .node {
+      position: absolute;
+      width: 220px;
+      min-height: 116px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--task);
+      box-shadow: var(--shadow);
+      padding: 12px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .node:active {
+      cursor: grabbing;
+    }
+
+    .node.selected {
+      outline: 3px solid rgba(31, 122, 109, .28);
+      border-color: var(--accent);
+    }
+
+    .node[data-type="decision"] {
+      background: var(--decision);
+    }
+
+    .node[data-type="review"] {
+      background: var(--review);
+    }
+
+    .node[data-type="manual"] {
+      background: var(--manual);
+    }
+
+    .node[data-type="done"],
+    .node[data-type="terminal"] {
+      background: var(--done);
+    }
+
+    .node-title {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      margin-bottom: 6px;
+    }
+
+    .node-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pill {
+      border: 1px solid rgba(29, 42, 37, .15);
+      border-radius: 999px;
+      padding: 3px 7px;
+      background: rgba(255, 255, 255, .52);
+    }
+
+    .node-desc {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.35;
+      color: #33413b;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .edge-item,
+    .hint {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px;
+      background: rgba(255, 255, 255, .56);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .hint {
+      color: var(--muted);
+    }
+
+    .json-box {
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .left,
+      .right {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        max-height: none;
+      }
+
+      .canvas-wrap {
+        height: 68vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="left">
+      <h1>Workflow Editor</h1>
+      <label>
+        Title
+        <input id="titleInput" value="Project workflow">
+      </label>
+      <div class="toolbar">
+        <button class="primary" id="addNode">Add Node</button>
+        <div class="row">
+          <button id="startConnect">Connect</button>
+          <button id="clearConnect">Cancel</button>
+        </div>
+        <button id="downloadJson">Download JSON</button>
+        <button id="copyJson">Copy JSON</button>
+        <button id="importJson">Import JSON</button>
+        <input class="file-input" id="fileInput" type="file" accept="application/json,.json">
+      </div>
+      <h2>Connection Mode</h2>
+      <div class="hint" id="connectHint">Select a node, press Connect, then select the destination node.</div>
+      <h2>Edges</h2>
+      <div class="list" id="edgeList"></div>
+    </aside>
+
+    <main class="canvas-wrap">
+      <div class="canvas" id="canvas">
+        <svg class="edges" id="edges"></svg>
+      </div>
+    </main>
+
+    <aside class="right">
+      <h2>Selected Node</h2>
+      <div id="emptyInspector" class="hint">Select a node to edit its details.</div>
+      <div id="inspector" hidden>
+        <label>
+          Name
+          <input id="nodeName">
+        </label>
+        <label>
+          Type
+          <select id="nodeType">
+            <option>start</option>
+            <option>task</option>
+            <option>decision</option>
+            <option>review</option>
+            <option>manual</option>
+            <option>terminal</option>
+            <option>done</option>
+          </select>
+        </label>
+        <label>
+          Owner
+          <input id="nodeOwner" placeholder="ai, user, user+ai">
+        </label>
+        <label>
+          Description
+          <textarea id="nodeDescription"></textarea>
+        </label>
+        <label>
+          Inputs, one per line
+          <textarea id="nodeInputs"></textarea>
+        </label>
+        <label>
+          Outputs, one per line
+          <textarea id="nodeOutputs"></textarea>
+        </label>
+        <label>
+          Acceptance criteria, one per line
+          <textarea id="nodeAcceptance"></textarea>
+        </label>
+        <div class="row">
+          <button id="setEntry">Set Entry</button>
+          <button class="danger" id="deleteNode">Delete</button>
+        </div>
+      </div>
+      <h2>JSON</h2>
+      <textarea class="json-box" id="jsonBox"></textarea>
+      <div class="row">
+        <button id="applyJson">Apply JSON</button>
+        <button id="refreshJson">Refresh</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const state = {
+      version: 1,
+      title: "Project workflow",
+      entryNodeId: "node-1",
+      nodes: [
+        {
+          id: "node-1",
+          name: "Clarify outcome",
+          type: "start",
+          description: "State the final outcome, constraints, and known inputs.",
+          inputs: [],
+          outputs: ["Confirmed objective"],
+          acceptance: ["The objective is specific enough to execute"],
+          owner: "user+ai",
+          x: 80,
+          y: 90
+        },
+        {
+          id: "node-2",
+          name: "Draft execution path",
+          type: "task",
+          description: "Break the objective into concrete project steps.",
+          inputs: ["Confirmed objective"],
+          outputs: ["First workflow draft"],
+          acceptance: ["Each step has a clear output"],
+          owner: "ai",
+          x: 400,
+          y: 90
+        },
+        {
+          id: "node-3",
+          name: "Review workflow",
+          type: "review",
+          description: "Check for missing dependencies, unclear branches, and unsafe assumptions.",
+          inputs: ["First workflow draft"],
+          outputs: ["Approved workflow or repair list"],
+          acceptance: ["No execution blockers remain"],
+          owner: "ai",
+          x: 720,
+          y: 90
+        }
+      ],
+      edges: [
+        { from: "node-1", to: "node-2", label: "objective clear" },
+        { from: "node-2", to: "node-3", label: "draft ready" }
+      ]
+    };
+
+    let selectedId = state.entryNodeId;
+    let connectFrom = null;
+    let drag = null;
+
+    const canvas = document.getElementById("canvas");
+    const edgesSvg = document.getElementById("edges");
+    const edgeList = document.getElementById("edgeList");
+    const jsonBox = document.getElementById("jsonBox");
+    const titleInput = document.getElementById("titleInput");
+    const connectHint = document.getElementById("connectHint");
+    const inspector = document.getElementById("inspector");
+    const emptyInspector = document.getElementById("emptyInspector");
+
+    function listFromText(value) {
+      return value.split("\n").map(item => item.trim()).filter(Boolean);
+    }
+
+    function textFromList(value) {
+      return Array.isArray(value) ? value.join("\n") : "";
+    }
+
+    function selectedNode() {
+      return state.nodes.find(node => node.id === selectedId);
+    }
+
+    function nextNodeId() {
+      let max = 0;
+      for (const node of state.nodes) {
+        const match = /^node-(\d+)$/.exec(node.id);
+        if (match) max = Math.max(max, Number(match[1]));
+      }
+      return `node-${max + 1}`;
+    }
+
+    function normalizeWorkflow(data) {
+      state.version = data.version || 1;
+      state.title = data.title || "Project workflow";
+      state.entryNodeId = data.entryNodeId || (data.nodes && data.nodes[0] && data.nodes[0].id) || "";
+      state.nodes = Array.isArray(data.nodes) ? data.nodes.map((node, index) => ({
+        id: node.id || `node-${index + 1}`,
+        name: node.name || "Untitled node",
+        type: node.type || "task",
+        description: node.description || "",
+        inputs: Array.isArray(node.inputs) ? node.inputs : [],
+        outputs: Array.isArray(node.outputs) ? node.outputs : [],
+        acceptance: Array.isArray(node.acceptance) ? node.acceptance : [],
+        owner: node.owner || "ai",
+        x: Number.isFinite(node.x) ? node.x : 80 + index * 260,
+        y: Number.isFinite(node.y) ? node.y : 90
+      })) : [];
+      const ids = new Set(state.nodes.map(node => node.id));
+      state.edges = Array.isArray(data.edges) ? data.edges.filter(edge => ids.has(edge.from) && ids.has(edge.to)).map(edge => ({
+        from: edge.from,
+        to: edge.to,
+        label: edge.label || ""
+      })) : [];
+      selectedId = ids.has(state.entryNodeId) ? state.entryNodeId : (state.nodes[0] && state.nodes[0].id);
+    }
+
+    function render() {
+      titleInput.value = state.title;
+      canvas.querySelectorAll(".node").forEach(node => node.remove());
+      for (const node of state.nodes) {
+        const el = document.createElement("div");
+        el.className = "node" + (node.id === selectedId ? " selected" : "");
+        el.dataset.type = node.type;
+        el.style.left = `${node.x}px`;
+        el.style.top = `${node.y}px`;
+        el.innerHTML = `
+          <div class="node-title"></div>
+          <div class="node-meta">
+            <span class="pill"></span>
+            <span class="pill"></span>
+          </div>
+          <div class="node-desc"></div>
+        `;
+        el.querySelector(".node-title").textContent = node.name;
+        el.querySelectorAll(".pill")[0].textContent = node.type;
+        el.querySelectorAll(".pill")[1].textContent = node.id === state.entryNodeId ? "entry" : node.owner || "ai";
+        el.querySelector(".node-desc").textContent = node.description;
+        el.addEventListener("pointerdown", event => startDrag(event, node.id));
+        el.addEventListener("click", event => {
+          event.stopPropagation();
+          chooseNode(node.id);
+        });
+        canvas.appendChild(el);
+      }
+      renderEdges();
+      renderInspector();
+      renderJson();
+      renderEdgeList();
+    }
+
+    function renderEdges() {
+      edgesSvg.innerHTML = "";
+      const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+      defs.innerHTML = '<marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f7a6d"></path></marker>';
+      edgesSvg.appendChild(defs);
+      for (const edge of state.edges) {
+        const from = state.nodes.find(node => node.id === edge.from);
+        const to = state.nodes.find(node => node.id === edge.to);
+        if (!from || !to) continue;
+        const x1 = from.x + 220;
+        const y1 = from.y + 58;
+        const x2 = to.x;
+        const y2 = to.y + 58;
+        const mid = Math.max(50, Math.abs(x2 - x1) / 2);
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M${x1},${y1} C${x1 + mid},${y1} ${x2 - mid},${y2} ${x2},${y2}`);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "#1f7a6d");
+        path.setAttribute("stroke-width", "2");
+        path.setAttribute("marker-end", "url(#arrow)");
+        edgesSvg.appendChild(path);
+        if (edge.label) {
+          const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          text.setAttribute("x", (x1 + x2) / 2);
+          text.setAttribute("y", (y1 + y2) / 2 - 8);
+          text.setAttribute("fill", "#33413b");
+          text.setAttribute("font-size", "12");
+          text.setAttribute("text-anchor", "middle");
+          text.textContent = edge.label;
+          edgesSvg.appendChild(text);
+        }
+      }
+    }
+
+    function renderInspector() {
+      const node = selectedNode();
+      inspector.hidden = !node;
+      emptyInspector.hidden = Boolean(node);
+      if (!node) return;
+      document.getElementById("nodeName").value = node.name;
+      document.getElementById("nodeType").value = node.type;
+      document.getElementById("nodeOwner").value = node.owner || "";
+      document.getElementById("nodeDescription").value = node.description || "";
+      document.getElementById("nodeInputs").value = textFromList(node.inputs);
+      document.getElementById("nodeOutputs").value = textFromList(node.outputs);
+      document.getElementById("nodeAcceptance").value = textFromList(node.acceptance);
+    }
+
+    function renderJson() {
+      jsonBox.value = JSON.stringify(state, null, 2);
+    }
+
+    function renderEdgeList() {
+      edgeList.innerHTML = "";
+      if (!state.edges.length) {
+        edgeList.innerHTML = '<div class="hint">No edges yet.</div>';
+        return;
+      }
+      state.edges.forEach((edge, index) => {
+        const item = document.createElement("div");
+        item.className = "edge-item";
+        item.innerHTML = `
+          <div class="edge-title"></div>
+          <label>Label<input value=""></label>
+          <div class="row"><button>Reverse</button><button class="danger">Delete</button></div>
+        `;
+        item.querySelector(".edge-title").textContent = `${edge.from} -> ${edge.to}`;
+        const input = item.querySelector("input");
+        input.value = edge.label || "";
+        input.addEventListener("input", () => {
+          state.edges[index].label = input.value;
+          render();
+        });
+        item.querySelector("button").addEventListener("click", () => {
+          [state.edges[index].from, state.edges[index].to] = [state.edges[index].to, state.edges[index].from];
+          render();
+        });
+        item.querySelector(".danger").addEventListener("click", () => {
+          state.edges.splice(index, 1);
+          render();
+        });
+        edgeList.appendChild(item);
+      });
+    }
+
+    function chooseNode(id) {
+      if (connectFrom && connectFrom !== id) {
+        const label = prompt("Branch or edge label:", "next") || "";
+        state.edges.push({ from: connectFrom, to: id, label });
+        connectFrom = null;
+        connectHint.textContent = "Connection added.";
+      }
+      selectedId = id;
+      render();
+    }
+
+    function startDrag(event, id) {
+      const node = state.nodes.find(item => item.id === id);
+      if (!node) return;
+      selectedId = id;
+      const rect = canvas.getBoundingClientRect();
+      drag = {
+        node,
+        dx: event.clientX - rect.left - node.x,
+        dy: event.clientY - rect.top - node.y
+      };
+      event.currentTarget.setPointerCapture(event.pointerId);
+      renderInspector();
+    }
+
+    window.addEventListener("pointermove", event => {
+      if (!drag) return;
+      const rect = canvas.getBoundingClientRect();
+      drag.node.x = Math.max(0, Math.min(1040, event.clientX - rect.left - drag.dx));
+      drag.node.y = Math.max(0, Math.min(680, event.clientY - rect.top - drag.dy));
+      render();
+    });
+
+    window.addEventListener("pointerup", () => {
+      drag = null;
+    });
+
+    titleInput.addEventListener("input", () => {
+      state.title = titleInput.value;
+      renderJson();
+    });
+
+    document.getElementById("addNode").addEventListener("click", () => {
+      const id = nextNodeId();
+      state.nodes.push({
+        id,
+        name: "New node",
+        type: "task",
+        description: "",
+        inputs: [],
+        outputs: [],
+        acceptance: [],
+        owner: "ai",
+        x: 120,
+        y: 260
+      });
+      selectedId = id;
+      render();
+    });
+
+    document.getElementById("startConnect").addEventListener("click", () => {
+      if (!selectedId) return;
+      connectFrom = selectedId;
+      connectHint.textContent = `Connecting from ${connectFrom}. Select a destination node.`;
+    });
+
+    document.getElementById("clearConnect").addEventListener("click", () => {
+      connectFrom = null;
+      connectHint.textContent = "Connection mode cancelled.";
+    });
+
+    document.getElementById("setEntry").addEventListener("click", () => {
+      if (selectedId) state.entryNodeId = selectedId;
+      render();
+    });
+
+    document.getElementById("deleteNode").addEventListener("click", () => {
+      if (!selectedId) return;
+      state.nodes = state.nodes.filter(node => node.id !== selectedId);
+      state.edges = state.edges.filter(edge => edge.from !== selectedId && edge.to !== selectedId);
+      if (state.entryNodeId === selectedId) state.entryNodeId = state.nodes[0] ? state.nodes[0].id : "";
+      selectedId = state.entryNodeId;
+      render();
+    });
+
+    for (const [id, key, transform] of [
+      ["nodeName", "name", value => value],
+      ["nodeType", "type", value => value],
+      ["nodeOwner", "owner", value => value],
+      ["nodeDescription", "description", value => value],
+      ["nodeInputs", "inputs", listFromText],
+      ["nodeOutputs", "outputs", listFromText],
+      ["nodeAcceptance", "acceptance", listFromText]
+    ]) {
+      document.getElementById(id).addEventListener("input", event => {
+        const node = selectedNode();
+        if (!node) return;
+        const cursor = event.target.selectionStart;
+        node[key] = transform(event.target.value);
+        render();
+        const refreshed = document.getElementById(id);
+        refreshed.focus();
+        if (typeof cursor === "number" && refreshed.setSelectionRange) {
+          refreshed.setSelectionRange(cursor, cursor);
+        }
+      });
+    }
+
+    document.getElementById("downloadJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "workflow.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("copyJson").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(JSON.stringify(state, null, 2));
+    });
+
+    document.getElementById("applyJson").addEventListener("click", () => {
+      try {
+        normalizeWorkflow(JSON.parse(jsonBox.value));
+        render();
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    document.getElementById("refreshJson").addEventListener("click", renderJson);
+
+    document.getElementById("importJson").addEventListener("click", () => {
+      document.getElementById("fileInput").click();
+    });
+
+    document.getElementById("fileInput").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      normalizeWorkflow(JSON.parse(await file.text()));
+      render();
+    });
+
+    canvas.addEventListener("click", () => {
+      selectedId = "";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

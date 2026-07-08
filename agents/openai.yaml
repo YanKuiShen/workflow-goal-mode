@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workflow Goal Mode"
+  short_description: "Design, review, and execute visual workflows"
+  default_prompt: "Use $workflow-goal-mode to turn this project into an editable workflow, review it for logic gaps, and then run it in goal mode."
